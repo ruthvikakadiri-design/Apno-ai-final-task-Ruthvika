@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brew Society — A More Thoughtful Coffee Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+  --gold:#C6A46A;--gold-light:#E2CCA2;--charcoal:#191A18;--charcoal-2:#242522;
+  --ink:#262722;--paper:#F5F1E9;--muted:#77766F;--white:#FFFEFB;
+  --line:#DED6C8;--sage:#777D6B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
+nav{position:sticky;top:0;background:rgba(25,26,24,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(198,164,106,.28);display:flex;justify-content:space-between;align-items:center;padding:16px 7%;z-index:30;gap:18px}
+.logo{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:23px;letter-spacing:.2px;color:var(--gold-light)}
+nav ul{display:flex;gap:30px;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;color:#E9E5DC;font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;transition:color .2s}
+nav a:hover{color:var(--gold-light)}
+.hero{position:relative;isolation:isolate;min-height:490px;padding:112px 7% 105px;background:linear-gradient(90deg,rgba(18,19,17,.91),rgba(18,19,17,.62)),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=85') center 52%/cover no-repeat;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero:after{content:"";position:absolute;inset:16px;border:1px solid rgba(226,204,162,.35);pointer-events:none;z-index:-1}
+.eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:17px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(42px,6vw,68px);font-weight:500;line-height:1.12;max-width:850px;margin-bottom:18px;animation:rise .7s ease both}
+.hero p{max-width:560px;margin:0 auto 30px;font-size:15px;letter-spacing:.5px;color:#E6E0D5;animation:rise .7s ease .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--gold);color:#1E201C;padding:13px 27px;border:1px solid var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all .25s;animation:rise .7s ease .3s both}
+.btn:hover,.btn-small:hover{background:var(--gold-light);border-color:var(--gold-light);transform:translateY(-2px)}
+section{padding:88px 7%}
+.section-kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9B7B49;font-weight:700;margin-bottom:9px}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4vw,43px);font-weight:500;line-height:1.2;margin-bottom:10px;color:var(--charcoal)}
+.sub{color:var(--muted);margin-bottom:34px;font-size:14px;max-width:650px}
+.about-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.about-copy p:not(.sub){max-width:610px;color:#55564F;font-size:15px}
+.about-photo{min-height:330px;background:linear-gradient(0deg,rgba(0,0,0,.12),rgba(0,0,0,.02)),url('https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1100&q=85') center/cover;border:8px solid var(--white);box-shadow:0 18px 45px rgba(32,29,23,.12)}
+.menu-section{background:#EEE9DF}
+.menu-intro{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.menu-note{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.card{background:var(--white);border:1px solid #E3DCCE;overflow:hidden;transition:transform .28s,box-shadow .28s,border-color .28s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 38px rgba(37,35,29,.11)}
+.product-image{height:205px;overflow:hidden;background:#D9D2C5}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .product-image img{transform:scale(1.045)}
+.product-info{padding:20px 21px 22px}
+.product-top{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:7px}
+.card h3{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:600;color:#262722;line-height:1.25}
+.price{font-size:14px;color:#92713E;font-weight:700;white-space:nowrap}
+.card p{font-size:13px;color:var(--muted);line-height:1.65}
+.product-tag{display:inline-block;margin-top:15px;padding:5px 9px;background:#F0EADF;color:#78613B;font-size:9px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700}
+.reviews-section{background:var(--charcoal);color:#F6F2E9}
+.reviews-section h2{color:#F6F2E9}
+.reviews-section .sub{color:#BDB9AF}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:#242622;border:1px solid #414038;padding:27px 25px;min-height:210px;color:#E9E4DA;display:flex;flex-direction:column;justify-content:space-between}
+.quote-mark{font-family:'Playfair Display',Georgia,serif;color:var(--gold);font-size:42px;line-height:.8}
+.quote p{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.5;font-style:italic;margin:18px 0 22px}
+.quote b{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+.contact-section{background:var(--paper)}
+.contact-box{background:var(--white);border:1px solid var(--line);padding:28px;min-height:190px}
+.contact-box h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;margin-bottom:8px}
+.contact-box p{font-size:13px;color:var(--muted)}
+.btn-small{display:inline-block;margin-top:18px;padding:9px 16px;background:var(--charcoal);border:1px solid var(--charcoal);color:var(--gold-light);text-decoration:none;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;transition:all .25s}
+.whats-float{position:fixed;bottom:24px;right:24px;width:52px;height:52px;background:var(--gold);border:1px solid var(--gold-light);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.24);z-index:20;transition:transform .2s,background .2s}
+.whats-float:hover{transform:scale(1.08);background:var(--gold-light)}
+footer{background:#141512;color:#BEBBB2;padding:34px 7%;text-align:center;font-size:11px;letter-spacing:.4px;border-top:1px solid #665338}
+footer strong{font-family:'Playfair Display',Georgia,serif;color:var(--gold-light);font-size:17px;display:block;margin-bottom:8px}
+footer a{color:var(--gold-light)}
+@media(max-width:760px){nav{padding:14px 5%;align-items:flex-start;flex-direction:column}nav ul{gap:16px}.hero{min-height:420px;padding:90px 7%}.about-layout{grid-template-columns:1fr;gap:28px}.about-photo{min-height:250px}.review-grid{grid-template-columns:1fr}.menu-intro{display:block}section{padding:66px 6%}}
+@media(max-width:420px){nav ul{gap:12px}nav a{font-size:10px}.logo{font-size:21px}.hero h1{font-size:39px}.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">The Brew Society</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">An independent coffee house · Est. 2022</div>
+  <h1>Good Coffee.<br>Beautifully Unhurried.</h1>
+  <p>Thoughtfully sourced beans, crafted by hand, and served in a space made for slowing down.</p>
+  <a class="btn" href="#menu">Explore the Menu</a>
+</header>
+
+<section id="about">
+  <div class="about-layout">
+    <div class="about-copy">
+      <div class="section-kicker">Our Philosophy</div>
+      <h2>A little more care<br>in every cup.</h2>
+      <p class="sub">A neighbourhood coffee house with a considered point of view.</p>
+      <p>At The Brew Society, coffee is never just coffee. It is the origin of the beans, the craft behind every pour, and the small moments that happen around the table. Since 2022, we have brought together carefully made drinks, fresh-from-the-oven favourites and a welcoming space to pause, connect and stay awhile.</p>
+    </div>
+    <div class="about-photo" role="img" aria-label="Warm, intimate coffee house interior"></div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="section-kicker">Made with intention</div>
+  <div class="menu-intro">
+    <div>
+      <h2>The House Edit</h2>
+      <p class="sub">A few signature favourites, from the first espresso to the last flaky crumb.</p>
+    </div>
+    <p class="menu-note">A small menu. A thoughtful selection.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85" alt="Freshly brewed espresso in a ceramic cup" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Signature Espresso</h3><span class="price">₹180</span></div><p>Our house blend, pulled slowly for a rich body, dark chocolate notes and a lingering finish.</p><span class="product-tag">House signature</span></div>
+    </article>
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Creamy latte with delicate latte art" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Velvet Flat White</h3><span class="price">₹220</span></div><p>Double espresso softened with silky microfoam for a beautifully balanced cup.</p><span class="product-tag">Barista favourite</span></div>
+    </article>
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced coffee served in a clear glass" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Golden Hour Cold Brew</h3><span class="price">₹240</span></div><p>Slow-steeped for a smooth, naturally sweet finish, served chilled over ice.</p><span class="product-tag">Slow brewed</span></div>
+    </article>
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Buttery freshly baked croissants" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Butter-Layered Croissant</h3><span class="price">₹190</span></div><p>Delicately crisp outside, soft and airy within. Baked fresh for the morning table.</p><span class="product-tag">Fresh from the oven</span></div>
+    </article>
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Rich dark chocolate dessert" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Dark Chocolate Tart</h3><span class="price">₹260</span></div><p>A delicate cocoa shell with a deep, velvety chocolate centre and a hint of sea salt.</p><span class="product-tag">Something sweet</span></div>
+    </article>
+    <article class="card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85" alt="Artfully plated breakfast toast" loading="lazy"></div>
+      <div class="product-info"><div class="product-top"><h3>Garden Breakfast Toast</h3><span class="price">₹320</span></div><p>Toasted sourdough layered with seasonal greens, whipped herbed cheese and a bright finish.</p><span class="product-tag">All-day brunch</span></div>
+    </article>
+  </div>
+  <p style="margin-top:22px;font-size:11px;color:#77766F">Menu and prices shown are sample website content and can be adjusted to your actual offerings.</p>
+</section>
+
+<section id="reviews" class="reviews-section">
+  <div class="section-kicker">Kind words</div>
+  <h2>Worth coming back for.</h2>
+  <p class="sub">A few notes from people who make this place part of their day.</p>
+  <div class="review-grid">
+    <div class="quote"><div><div class="quote-mark">“</div><p>The coffee is beautifully balanced, and the atmosphere makes you want to order one more cup and stay a little longer.</p></div><b>— Aditi · Coffee enthusiast</b></div>
+    <div class="quote"><div><div class="quote-mark">“</div><p>A lovely little corner for a quiet morning. Thoughtful service, excellent bakes and no reason to rush.</p></div><b>— Karan · Weekend regular</b></div>
+    <div class="quote"><div><div class="quote-mark">“</div><p>From the first sip to the last bite, everything feels considered. The cold brew is an absolute favourite.</p></div><b>— Meera · Neighbourhood guest</b></div>
+  </div>
+  <p style="margin-top:20px;font-size:10px;color:#A9A69D">Sample testimonial copy — replace with genuine customer feedback before publishing.</p>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="section-kicker">Come on in</div>
+  <h2>Your table is waiting.</h2>
+  <p class="sub">For a coffee catch-up, a slow brunch or something freshly baked to take away.</p>
+  <div class="cards">
+    <div class="contact-box"><h3>Start a Conversation</h3><p>Reach us on WhatsApp for orders, questions and table enquiries.</p><a class="btn-small" href="https://wa.me/919876543210">Message Us</a></div>
+    <div class="contact-box"><h3>Give Us a Call</h3><p>We are available from 8 AM to 10 PM, every day.</p><a class="btn-small" href="tel:+919876543210">Call the Café</a></div>
+    <div class="contact-box"><h3>Find Your Way Here</h3><p>12 MG Road, Pune, Maharashtra 411001. Walk in and make yourself at home.</p><a class="btn-small" href="https://maps.google.com/?q=12+MG+Road+Pune+Maharashtra+411001" target="_blank" rel="noopener">View Location</a></div>
+  </div>
+</section>
+
+<a class="whats-float" href="https://wa.me/919876543210" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <p>© 2026 Cafe Aroma · 12 MG Road, Pune · +91 98765 43210</p>
+  <!-- STUDENT BRANDING LINE — uncomment karo aur apna naam + access key daalo (Showcase priority + 5 XP):
+  <p style="margin-top:8px;font-size:12px">Crafted by <b>Ruthvika</b> · ApnoAI Web Development Intern, October 2026 · <a href="https://apnoai.com">apnoai.com</a> · Verify: apnoai.com/verify?id=[YOUR-ACCESS-KEY]</p>
+  -->
+</footer>
+
+</body>
+</html>
